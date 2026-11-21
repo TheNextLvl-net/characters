@@ -9,6 +9,9 @@
     "io.papermc.paper:paper-api": "26.3.build.238-stable",
     "me.clip:placeholderapi": "2.12.3"
   },
+  "test": {
+    "io.papermc.paper:paper-api": "26.3.build.238-stable"
+  },
   "runtime": {
     "net.thenextlvl.core:paper": "3.0.0-pre5",
     "net.thenextlvl.version-checker:modrinth-paper": "1.0.1",

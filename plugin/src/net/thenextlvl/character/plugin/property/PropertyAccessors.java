@@ -1,6 +1,6 @@
 package net.thenextlvl.character.plugin.property;
 
-import com.destroystokyo.paper.PaperSkinParts;
+import com.destroystokyo.paper.SkinParts;
 import com.google.common.base.Preconditions;
 import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.arguments.BoolArgumentType;
@@ -109,7 +109,7 @@ import java.util.stream.Collectors;
 @NullMarked
 public final class PropertyAccessors {
     public static final List<PropertyAccessor<?, ?>> ALL = List.<PropertyAccessor<?, ?>>of(
-            integer(EntityProperties.MANNEQUIN_SKIN_PARTS, mannequin -> mannequin.getSkinParts().getRaw(), (mannequin, raw) -> mannequin.setSkinParts(new PaperSkinParts(raw))),
+            integer(EntityProperties.MANNEQUIN_SKIN_PARTS, mannequin -> mannequin.getSkinParts().getRaw(), (mannequin, raw) -> mannequin.setSkinParts(skinParts(raw))),
             property(EntityProperties.MANNEQUIN_PROFILE, Mannequin::getProfile, Mannequin::setProfile, null),
             bool(EntityProperties.MANNEQUIN_IMMOVABLE, Mannequin::isImmovable, Mannequin::setImmovable),
             enumeration(EntityProperties.MANNEQUIN_MAIN_HAND, Mannequin::getMainHand, Mannequin::setMainHand),
@@ -436,5 +436,18 @@ public final class PropertyAccessors {
 
     private static <E, T extends Enum<T>> PropertyAccessor<E, T> enumeration(final EntityProperty<E, T> property, final Function<E, T> getter, final BiConsumer<E, T> setter) {
         return property(property, getter, setter, EnumArgumentType.of(property.valueType(), EnumStringCodec.lowerHyphen()));
+    }
+
+    // the raw bits are vanilla's player model part masks, from cape to hat
+    private static SkinParts skinParts(final int raw) {
+        final var parts = SkinParts.allParts();
+        parts.setCapeEnabled((raw & 0x01) != 0);
+        parts.setJacketEnabled((raw & 0x02) != 0);
+        parts.setLeftSleeveEnabled((raw & 0x04) != 0);
+        parts.setRightSleeveEnabled((raw & 0x08) != 0);
+        parts.setLeftPantsEnabled((raw & 0x10) != 0);
+        parts.setRightPantsEnabled((raw & 0x20) != 0);
+        parts.setHatsEnabled((raw & 0x40) != 0);
+        return parts;
     }
 }

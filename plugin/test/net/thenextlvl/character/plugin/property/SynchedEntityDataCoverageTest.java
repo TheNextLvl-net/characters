@@ -11,6 +11,7 @@ import java.util.TreeSet;
 import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 /**
  * Discovers every piece of entity data vanilla synchronizes to the client
@@ -19,6 +20,8 @@ import static org.junit.jupiter.api.Assertions.fail;
  * <p>
  * Synched entity data is everything the client renders, so this catches new visuals added by Mojang
  * even when the Bukkit API does not expose them yet.
+ * <p>
+ * The plugin does not depend on the server, so this only runs when a server jar is put on the test classpath.
  */
 @NullMarked
 class SynchedEntityDataCoverageTest {
@@ -28,6 +31,7 @@ class SynchedEntityDataCoverageTest {
     @Test
     void everySynchedEntityDataIsCoveredOrIgnored() throws ClassNotFoundException {
         final var loader = getClass().getClassLoader();
+        assumeTrue(loader.getResource(PACKAGE.replace('.', '/') + "/Entity.class") != null, "the server is not on the test classpath");
         final var entity = Class.forName(PACKAGE + ".Entity", false, loader);
         final var accessor = Class.forName("net.minecraft.network.syncher.EntityDataAccessor", false, loader);
 

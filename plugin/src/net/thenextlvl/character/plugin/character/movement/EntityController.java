@@ -1,9 +1,9 @@
 package net.thenextlvl.character.plugin.character.movement;
 
 import io.papermc.paper.registry.RegistryAccess;
+import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.registry.RegistryKey;
-import net.minecraft.network.protocol.game.ClientboundAnimatePacket;
-import net.minecraft.server.level.ServerLevel;
+import io.papermc.paper.registry.TypedKey;
 import net.thenextlvl.character.event.CharacterAttackEvent;
 import net.thenextlvl.character.goal.AttackGoal;
 import net.thenextlvl.character.goal.FollowGoal;
@@ -28,11 +28,6 @@ import org.bukkit.Tag;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.data.type.Ladder;
-import org.bukkit.craftbukkit.CraftWorld;
-import org.bukkit.craftbukkit.damage.CraftDamageSource;
-import org.bukkit.craftbukkit.entity.CraftEntity;
-import org.bukkit.craftbukkit.entity.CraftLivingEntity;
-import org.bukkit.craftbukkit.entity.CraftPlayer;
 import org.bukkit.damage.DamageSource;
 import org.bukkit.damage.DamageType;
 import org.bukkit.enchantments.Enchantment;
@@ -85,6 +80,7 @@ import org.bukkit.entity.Wither;
 import org.bukkit.entity.WitherSkeleton;
 import org.bukkit.entity.Wolf;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.util.Vector;
@@ -441,19 +437,16 @@ public final class EntityController {
         plugin.supply(target, () -> {
             // only the target sees this entity, so only the target hears and sees the effects of its attack
             if (knockbackAttack) playAttackSound(target, origin, Sound.ENTITY_PLAYER_ATTACK_KNOCKBACK);
-            final var handle = ((CraftPlayer) target).getHandle();
-            var nmsSource = ((CraftDamageSource) source).getHandle();
-            if (critical) nmsSource = nmsSource.critical();
-            if (!handle.hurtServer(handle.level(), nmsSource, (float) damage)) {
+            if (!hurt(target, source, damage)) {
                 if (playerLike) playAttackSound(target, origin, Sound.ENTITY_PLAYER_ATTACK_NODAMAGE);
                 return;
             }
             if (fireAspect > 0) target.setFireTicks(Math.max(target.getFireTicks(), fireAspect * 80));
             if (strength > 0) target.knockback(strength, Math.sin(yaw), -Math.cos(yaw));
-            if (sweep) sweep(target, origin, yaw, ((CraftDamageSource) source).getHandle(), sweepDamage);
+            if (sweep) sweep(target, origin, yaw, source, sweepDamage);
             if (critical) {
                 playAttackSound(target, origin, Sound.ENTITY_PLAYER_ATTACK_CRIT);
-                handle.connection.send(new ClientboundAnimatePacket(handle, ClientboundAnimatePacket.CRITICAL_HIT));
+                playCriticalHit(target);
             } else if (!sweep && playerLike) {
                 playAttackSound(target, origin, Sound.ENTITY_PLAYER_ATTACK_STRONG);
             }
@@ -475,11 +468,47 @@ public final class EntityController {
         return target == null || (notices(target, current, lookAt.range()) && sees(target));
     }
 
-    // vanilla's LivingEntity#getVisibilityPercent of the target for this entity
+    /*
+     * Like vanilla's LivingEntity#hurtServer, whether the damage got through.
+     * Only an uncancelled damage event sets the last damage cause, and every damage fires a new one.
+     */
+    private static boolean hurt(final LivingEntity target, final DamageSource source, final double damage) {
+        final var cause = target.getLastDamageCause();
+        target.damage(damage, source);
+        return target.getLastDamageCause() != cause;
+    }
+
+    // like vanilla's critical hit animation, crit particles around the target, seen only by the target
+    private static void playCriticalHit(final Player target) {
+        final var box = target.getBoundingBox();
+        target.spawnParticle(Particle.CRIT, box.getCenterX(), box.getCenterY(), box.getCenterZ(), 48,
+                box.getWidthX() / 4, box.getHeight() / 4, box.getWidthZ() / 4, 0.5);
+    }
+
+    private static final EquipmentSlot[] ARMOR_SLOTS = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+
+    // like vanilla's LivingEntity#getVisibilityPercent of the target for this entity
     private double visibility(final Player target) {
-        final var level = ((CraftWorld) target.getWorld()).getHandle();
-        final var looker = ((CraftEntity) entity).getHandle();
-        return ((CraftPlayer) target).getHandle().getVisibilityPercent(level, looker);
+        final var equipment = target.getEquipment();
+        var visibility = 1.0;
+        if (target.isSneaking()) visibility *= 0.8;
+        if (target.isInvisible()) {
+            var covered = 0;
+            for (final var slot : ARMOR_SLOTS) if (!equipment.getItem(slot).isEmpty()) covered++;
+            visibility *= 0.7 * Math.max((float) covered / ARMOR_SLOTS.length, 0.1f);
+        }
+        // like mob heads against their own kind, worn items can make the target harder to notice for some entities
+        final var looker = TypedKey.create(RegistryKey.ENTITY_TYPE, entity.getType().key());
+        for (final var slot : EquipmentSlot.values()) {
+            if (!target.canUseEquipmentSlot(slot)) continue;
+            final var item = equipment.getItem(slot);
+            final var mobVisibility = item.getData(DataComponentTypes.MOB_VISIBILITY);
+            if (mobVisibility == null) continue;
+            final var equippable = item.getData(DataComponentTypes.EQUIPPABLE);
+            if (equippable != null && equippable.slot() == slot && mobVisibility.targetingEntityTypes().contains(looker))
+                visibility *= mobVisibility.visibility();
+        }
+        return Math.clamp(visibility, 0, 10);
     }
 
     // like vanilla's Sensing#hasLineOfSight, from eye to eye, through liquids and blocks without collision
@@ -514,18 +543,16 @@ public final class EntityController {
      * like the entities of characters.
      */
     private void sweep(final Player target, final Location origin, final double yaw,
-                       final net.minecraft.world.damagesource.DamageSource source, final double damage) {
+                       final DamageSource source, final double damage) {
         playAttackSound(target, origin, Sound.ENTITY_PLAYER_ATTACK_SWEEP);
-        final var sweepSource = source.knownCause(EntityDamageEvent.DamageCause.ENTITY_SWEEP_ATTACK);
         final var box = target.getBoundingBox().expand(1, 0.25, 1);
         target.getWorld().getNearbyEntities(box, nearby -> nearby instanceof LivingEntity && !(nearby instanceof Player)
                 && !nearby.equals(entity) && !(nearby instanceof final ArmorStand stand && stand.isMarker())
                 && !plugin.characterProvider().isCharacterPart(nearby)
                 && nearby.getLocation().distanceSquared(origin) < 9
         ).forEach(nearby -> {
-            final var handle = ((CraftLivingEntity) nearby).getHandle();
-            if (handle.hurtServer((ServerLevel) handle.level(), sweepSource, (float) damage))
-                ((LivingEntity) nearby).knockback(0.4, Math.sin(yaw), -Math.cos(yaw));
+            final var living = (LivingEntity) nearby;
+            if (hurt(living, source, damage)) living.knockback(0.4, Math.sin(yaw), -Math.cos(yaw));
         });
         final var dx = -Math.sin(yaw);
         final var dz = Math.cos(yaw);
