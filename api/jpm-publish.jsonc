@@ -1,7 +1,12 @@
 {
   "name": "characters",
   "group": "net.thenextlvl",
-  "javadoc": true,
+  "javadoc": {
+    "tags": {
+      "apiNote": "a:API Note:",
+      "implSpec": "a:Implementation Requirements:"
+    }
+  },
   "repositories": {
     "thenextlvl": {
       "url": "https://repo.thenextlvl.net/releases",
