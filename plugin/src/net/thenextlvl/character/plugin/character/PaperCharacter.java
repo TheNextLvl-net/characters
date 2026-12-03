@@ -950,6 +950,7 @@ public class PaperCharacter implements Character, TagSerializable<CompoundTag> {
             mob.setAware(false);
             mob.setLootTable(EmptyLootTable.INSTANCE);
             mob.setDespawnInPeacefulOverride(TriState.FALSE);
+            mob.setPersistenceRequired(true);
         }
 
         if (entity instanceof final Attributable attributable) {
