@@ -306,7 +306,7 @@ public final class PathFinder {
                 // striders walk on lava, which vanilla lets them stand on
                 if (below.getType() == Material.LAVA && malus(PathType.LAVA) == 0) top = y;
                 else if (below.isPassable() || below.isLiquid()) continue;
-                    // ladders and vines have a collision box, but nothing to stand on, an entity on top of one hangs in it
+                // ladders and vines have a collision box, but nothing to stand on, an entity on top of one hangs in it
                 else if (isClimbable(below)) continue;
                 else top = below.getBoundingBox().getMaxY();
                 if (ground == null || top > ground) ground = top;

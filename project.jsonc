@@ -17,6 +17,7 @@
   ],
   "extensions": {
     "github:java-package-manager/jpm-publish": "^0.5.0",
-    "github:java-package-manager/jpm-changeset": "^0.5.0"
+    "github:java-package-manager/jpm-changeset": "^0.5.0",
+    "github:java-package-manager/jpm-format": "^0.9.1"
   }
 }
