@@ -42,10 +42,10 @@ Mob#aware = ignored: managed by the character, controlled by its goals
 Entity#persistent = ignored: managed by the character
 Entity#visibleByDefault = ignored: managed by the character
 LivingEntity#canPickupItems = ignored: managed by the character
-LivingEntity#removeWhenFarAway = ignored: managed by the character
 LivingEntity#waypointColor = ignored: managed by the character
 LivingEntity#waypointStyle = ignored: managed by the character
 Mob#despawnInPeacefulOverride = ignored: managed by the character
+Mob#persistenceRequired = ignored: managed by the character
 TNTPrimed#fuseTicks = ignored: managed by the character
 
 # managed by the character name tag
@@ -88,6 +88,7 @@ Firework#shotAtAngle = ignored: not visual
 Firework#ticksFlown = ignored: not visual
 Firework#ticksToDetonate = ignored: not visual
 FishHook#applyLure = ignored: not visual
+FishHook#maxFishHookDistance = ignored: not visual
 FishHook#maxLureAngle = ignored: not visual
 FishHook#minLureAngle = ignored: not visual
 FishHook#rainInfluenced = ignored: not visual
@@ -257,6 +258,7 @@ EnderDragon#podium = ignored: runtime state
 EnderSignal#despawnTimer = ignored: runtime state
 Endermite#lifetimeTicks = ignored: runtime state
 Entity#fallDistance = ignored: runtime state
+Entity#invulnerableTime = ignored: runtime state
 Entity#portalCooldown = ignored: runtime state
 Entity#ticksLived = ignored: runtime state
 EvokerFangs#attackDelay = ignored: runtime state
