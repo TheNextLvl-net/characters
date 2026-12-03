@@ -1,8 +1,9 @@
 package net.thenextlvl.character.plugin;
 
 import com.destroystokyo.paper.profile.ProfileProperty;
-import dev.faststats.bukkit.BukkitMetrics;
-import dev.faststats.core.ErrorTracker;
+import dev.faststats.ErrorTracker;
+import dev.faststats.FastStatsContext;
+import dev.faststats.bukkit.FastStatsBukkit;
 import io.papermc.paper.ServerBuildInfo;
 import io.papermc.paper.datacomponent.item.ResolvableProfile;
 import io.papermc.paper.math.Rotations;
@@ -149,10 +150,10 @@ public final class CharacterPlugin extends JavaPlugin {
     public static final boolean RUNNING_FOLIA = ServerBuildInfo.buildInfo().isBrandCompatible(Key.key("papermc", "folia"));
 
     private final Metrics metrics = new Metrics(this, 24223);
-    private final dev.faststats.core.Metrics fastStats = BukkitMetrics.factory()
-            .token("873c0bfa3ed19cc26a1a172d008b501b")
-            .errorTracker(ERROR_TRACKER)
-            .create(this);
+    private final FastStatsContext fastStats = FastStatsBukkit.builder(this)
+            .metrics(dev.faststats.Metrics.Factory::create)
+            .errorTrackerService(ERROR_TRACKER)
+            .build();
 
     private final Path legacySavesFolder = getDataPath().resolve("saves");
     private final Path translations = getDataPath().resolve("translations");
@@ -270,10 +271,12 @@ public final class CharacterPlugin extends JavaPlugin {
             character.despawn();
         });
         metrics.shutdown();
+        fastStats.shutdown();
     }
 
     @Override
     public void onEnable() {
+        fastStats.ready();
         loadHooks();
         registerCommands();
         registerListeners();
