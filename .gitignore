@@ -1,4 +1,4 @@
-.gradle
+.cache
 .idea
-build
+dist
 faststats.token
