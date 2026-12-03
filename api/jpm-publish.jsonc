@@ -1,4 +1,6 @@
 {
+  "name": "characters",
+  "group": "net.thenextlvl",
   "javadoc": true,
   "repositories": {
     "thenextlvl": {
