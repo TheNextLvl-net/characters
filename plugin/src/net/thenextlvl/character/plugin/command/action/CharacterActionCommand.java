@@ -6,9 +6,9 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import net.thenextlvl.character.plugin.CharacterPlugin;
+import net.thenextlvl.character.plugin.command.action.notification.CharacterActionNotificationCommand;
 import net.thenextlvl.character.plugin.command.brigadier.BrigadierCommand;
 import net.thenextlvl.character.plugin.command.suggestion.CharacterActionSuggestionProvider;
-import net.thenextlvl.character.plugin.command.action.notification.CharacterActionNotificationCommand;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked

@@ -12,8 +12,8 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
-import java.util.EnumSet;
 import java.util.Collections;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -245,7 +245,8 @@ public final class PathFinder {
         while (!open.isEmpty() && closed.size() < maxNodes) {
             final var current = open.poll();
             if (!closed.add(current.key())) continue;
-            if (manhattan(current.key(), goal) <= accuracy) return new Path(location(start), path(parents, current.key()), true);
+            if (manhattan(current.key(), goal) <= accuracy)
+                return new Path(location(start), path(parents, current.key()), true);
 
             final var distance = distance(current.key(), goal);
             if (distance < closestDistance) {
@@ -305,7 +306,7 @@ public final class PathFinder {
                 // striders walk on lava, which vanilla lets them stand on
                 if (below.getType() == Material.LAVA && malus(PathType.LAVA) == 0) top = y;
                 else if (below.isPassable() || below.isLiquid()) continue;
-                // ladders and vines have a collision box, but nothing to stand on, an entity on top of one hangs in it
+                    // ladders and vines have a collision box, but nothing to stand on, an entity on top of one hangs in it
                 else if (isClimbable(below)) continue;
                 else top = below.getBoundingBox().getMaxY();
                 if (ground == null || top > ground) ground = top;
@@ -376,7 +377,7 @@ public final class PathFinder {
      */
     public static boolean isOpen(final Block block) {
         return block.getBlockData() instanceof final Openable openable && openable.isOpen()
-               && (openable instanceof Door || openable instanceof Gate);
+                && (openable instanceof Door || openable instanceof Gate);
     }
 
     /**
@@ -418,7 +419,8 @@ public final class PathFinder {
         // climbing up and down walls
         if (climbs) {
             // like vanilla, it only climbs while touching a wall, a wall that only starts above it is out of reach
-            if (isOnWall(x, y, z) && isOnWall(x, y + 1, z) && isClear(x, y + height, z)) addIfPassable(neighbors, x, y + 1, z);
+            if (isOnWall(x, y, z) && isOnWall(x, y + 1, z) && isClear(x, y + height, z))
+                addIfPassable(neighbors, x, y + 1, z);
             if (isOnWall(x, y - 1, z)) addIfPassable(neighbors, x, y - 1, z);
         }
         // swimming up and down
@@ -431,7 +433,7 @@ public final class PathFinder {
             final var nz = z + direction[1];
             // diagonals must not cut corners
             if (direction[0] != 0 && direction[1] != 0
-                && (!isClear(x + direction[0], y, z) || !isClear(x, y, z + direction[1]))) continue;
+                    && (!isClear(x + direction[0], y, z) || !isClear(x, y, z + direction[1]))) continue;
 
             final var up = standingHeight(nx, y + 1, nz);
             if (up != null && up - base <= MAX_STEP_UP && isClear(x, y + height, z)) {
@@ -538,7 +540,7 @@ public final class PathFinder {
         // the columns right outside the footprint, on all four sides
         for (var i = 0; i < width; i++) {
             if (isWall(x - 1, y, z + i) || isWall(x + width, y, z + i)
-                || isWall(x + i, y, z - 1) || isWall(x + i, y, z + width)) return true;
+                    || isWall(x + i, y, z - 1) || isWall(x + i, y, z + width)) return true;
         }
         return false;
     }
@@ -613,7 +615,8 @@ public final class PathFinder {
                     if (dx >= 0 && dx < width && dz >= 0 && dz < width && dy == 0) continue;
                     final var block = world.getBlockAt(x + dx, y + dy, z + dz);
                     final var type = block.getType();
-                    if (type == Material.LAVA || type == Material.MAGMA_BLOCK || isFire(type)) types.add(PathType.FIRE_IN_NEIGHBOR);
+                    if (type == Material.LAVA || type == Material.MAGMA_BLOCK || isFire(type))
+                        types.add(PathType.FIRE_IN_NEIGHBOR);
                     else if (isDamaging(type)) types.add(PathType.DAMAGING_IN_NEIGHBOR);
                     else if (dy == 0 && isWater(block)) types.add(PathType.WATER_BORDER);
                 }
@@ -635,7 +638,7 @@ public final class PathFinder {
 
     private static boolean isFire(final Material type) {
         return type == Material.FIRE || type == Material.SOUL_FIRE
-               || type == Material.CAMPFIRE || type == Material.SOUL_CAMPFIRE;
+                || type == Material.CAMPFIRE || type == Material.SOUL_CAMPFIRE;
     }
 
     private static boolean isDamaging(final Material type) {

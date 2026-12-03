@@ -59,7 +59,8 @@ class PathFinderTest {
     void stepsUpOneBlock() {
         final var world = new FakeWorld();
         world.floor(-10, 10);
-        for (var x = 3; x <= 10; x++) for (var z = -10; z <= 10; z++) world.blocks.put(key(x, FLOOR + 1, z), Kind.SOLID);
+        for (var x = 3; x <= 10; x++)
+            for (var z = -10; z <= 10; z++) world.blocks.put(key(x, FLOOR + 1, z), Kind.SOLID);
         final var path = find(world, 0, 0, 5, 0);
         assertEnd(path, 5, FLOOR + 2, 0);
     }
@@ -83,7 +84,9 @@ class PathFinderTest {
         final var world = new FakeWorld();
         world.floor(-10, 10);
         // a five block high platform to start on, with the floor below it
-        for (var x = -10; x <= 2; x++) for (var z = -10; z <= 10; z++) for (var y = FLOOR + 1; y <= FLOOR + 5; y++) world.blocks.put(key(x, y, z), Kind.SOLID);
+        for (var x = -10; x <= 2; x++)
+            for (var z = -10; z <= 10; z++)
+                for (var y = FLOOR + 1; y <= FLOOR + 5; y++) world.blocks.put(key(x, y, z), Kind.SOLID);
         final var from = new Location(world.proxy(), 0.5, FLOOR + 6, 0.5);
         final var to = new Location(world.proxy(), 6.5, FLOOR + 1, 0.5);
 
@@ -108,11 +111,12 @@ class PathFinderTest {
         final var world = new FakeWorld();
         world.floor(-10, 10);
         // a pool wider than the entity can jump with walls around it, the only way is through
-        for (var x = 1; x <= 4; x++) for (var z = -10; z <= 10; z++) {
-            world.blocks.remove(key(x, FLOOR, z));
-            world.blocks.put(key(x, FLOOR, z), Kind.WATER);
-            world.blocks.put(key(x, FLOOR - 1, z), Kind.SOLID);
-        }
+        for (var x = 1; x <= 4; x++)
+            for (var z = -10; z <= 10; z++) {
+                world.blocks.remove(key(x, FLOOR, z));
+                world.blocks.put(key(x, FLOOR, z), Kind.WATER);
+                world.blocks.put(key(x, FLOOR - 1, z), Kind.SOLID);
+            }
         final var path = find(world, 0, 0, 6, 0);
         assertEnd(path, 6, FLOOR + 1, 0);
     }
@@ -122,10 +126,11 @@ class PathFinderTest {
         final var world = new FakeWorld();
         world.floor(-10, 10);
         // a three deep pool between the start and the goal
-        for (var x = 1; x <= 4; x++) for (var z = -10; z <= 10; z++) {
-            for (var y = FLOOR - 2; y <= FLOOR; y++) world.blocks.put(key(x, y, z), Kind.WATER);
-            world.blocks.put(key(x, FLOOR - 3, z), Kind.SOLID);
-        }
+        for (var x = 1; x <= 4; x++)
+            for (var z = -10; z <= 10; z++) {
+                for (var y = FLOOR - 2; y <= FLOOR; y++) world.blocks.put(key(x, y, z), Kind.WATER);
+                world.blocks.put(key(x, FLOOR - 3, z), Kind.SOLID);
+            }
         final var drowning = finder(world, false, PathFinder.Swimming.SURFACE).find(
                 new Location(world.proxy(), 0.5, FLOOR + 1, 0.5), new Location(world.proxy(), 6.5, FLOOR + 1, 0.5));
         assertEnd(drowning, 6, FLOOR + 1, 0);
@@ -141,10 +146,11 @@ class PathFinderTest {
     void doesNotDiveToReachUnderwaterGoalIfItCanNotBreathe() {
         final var world = new FakeWorld();
         world.floor(-10, 10);
-        for (var x = 1; x <= 4; x++) for (var z = -10; z <= 10; z++) {
-            for (var y = FLOOR - 2; y <= FLOOR; y++) world.blocks.put(key(x, y, z), Kind.WATER);
-            world.blocks.put(key(x, FLOOR - 3, z), Kind.SOLID);
-        }
+        for (var x = 1; x <= 4; x++)
+            for (var z = -10; z <= 10; z++) {
+                for (var y = FLOOR - 2; y <= FLOOR; y++) world.blocks.put(key(x, y, z), Kind.WATER);
+                world.blocks.put(key(x, FLOOR - 3, z), Kind.SOLID);
+            }
         final var finder = finder(world, false, PathFinder.Swimming.SURFACE);
         assertNull(finder.standingHeight(2, FLOOR - 2, 0));
         assertEquals(FLOOR, finder.standingHeight(2, FLOOR, 0));
@@ -155,10 +161,11 @@ class PathFinderTest {
     void sinksIfItCanNotSwim() {
         final var world = new FakeWorld();
         world.floor(-10, 10);
-        for (var x = 1; x <= 4; x++) for (var z = -10; z <= 10; z++) {
-            for (var y = FLOOR - 2; y <= FLOOR; y++) world.blocks.put(key(x, y, z), Kind.WATER);
-            world.blocks.put(key(x, FLOOR - 3, z), Kind.SOLID);
-        }
+        for (var x = 1; x <= 4; x++)
+            for (var z = -10; z <= 10; z++) {
+                for (var y = FLOOR - 2; y <= FLOOR; y++) world.blocks.put(key(x, y, z), Kind.WATER);
+                world.blocks.put(key(x, FLOOR - 3, z), Kind.SOLID);
+            }
         final var finder = finder(world, false, PathFinder.Swimming.SINK);
         // can not float at the surface, only stand on the ground below the water
         assertNull(finder.standingHeight(2, FLOOR, 0));
@@ -167,7 +174,7 @@ class PathFinderTest {
         final var path = finder.find(new Location(world.proxy(), 0.5, FLOOR + 1, 0.5), new Location(world.proxy(), 6.5, FLOOR + 1, 0.5));
         assertFalse(path.isEmpty());
         assertTrue(path.stream().noneMatch(location -> location.getBlockX() >= 1 && location.getBlockX() <= 4
-                                                       && location.getY() >= FLOOR && location.getY() < FLOOR + 1));
+                && location.getY() >= FLOOR && location.getY() < FLOOR + 1));
     }
 
     @Test
@@ -199,7 +206,7 @@ class PathFinderTest {
         final var path = find(world, 0, 0, 6, 0);
         assertEnd(path, 6, FLOOR + 1, 0);
         assertTrue(path.stream().noneMatch(location -> location.getBlockZ() >= 0 && location.getBlockZ() <= 2
-                                                       && location.getBlockX() >= 1 && location.getBlockX() <= 5),
+                        && location.getBlockX() >= 1 && location.getBlockX() <= 5),
                 "walked next to the lava");
     }
 
@@ -287,7 +294,8 @@ class PathFinderTest {
         final var world = new FakeWorld();
         world.floor(-10, 10);
         // a five block high wall across the whole floor, with the target on top of it
-        for (var z = -10; z <= 10; z++) for (var y = FLOOR + 1; y <= FLOOR + 5; y++) world.blocks.put(key(3, y, z), Kind.SOLID);
+        for (var z = -10; z <= 10; z++)
+            for (var y = FLOOR + 1; y <= FLOOR + 5; y++) world.blocks.put(key(3, y, z), Kind.SOLID);
         final var from = new Location(world.proxy(), 0.5, FLOOR + 1, 0.5);
         final var to = new Location(world.proxy(), 3.5, FLOOR + 6, 0.5);
 
@@ -309,7 +317,9 @@ class PathFinderTest {
         final var world = new FakeWorld();
         world.floor(-10, 10);
         // a floating wall with a one block high gap below it, like vanilla, it is out of reach to climb from the ground
-        for (var z = -10; z <= 10; z++) for (var x = 3; x <= 4; x++) for (var y = FLOOR + 2; y <= FLOOR + 5; y++) world.blocks.put(key(x, y, z), Kind.SOLID);
+        for (var z = -10; z <= 10; z++)
+            for (var x = 3; x <= 4; x++)
+                for (var y = FLOOR + 2; y <= FLOOR + 5; y++) world.blocks.put(key(x, y, z), Kind.SOLID);
         final var spider = new PathFinder(world.server(), world.proxy(), 0.9, 1.4, 0.65, false, PathFinder.Swimming.SURFACE, 48, true, false, false, Map.of());
         final var path = spider.find(new Location(world.proxy(), 0, FLOOR + 1, 0), new Location(world.proxy(), 4, FLOOR + 6, 0), 1);
         assertFalse(path.reaches(), "climbed a wall it does not touch: " + describe(path.nodes()));
@@ -319,7 +329,8 @@ class PathFinderTest {
     void fliesOverWalls() {
         final var world = new FakeWorld();
         world.floor(-10, 10);
-        for (var z = -10; z <= 10; z++) for (var y = FLOOR + 1; y <= FLOOR + 5; y++) world.blocks.put(key(3, y, z), Kind.SOLID);
+        for (var z = -10; z <= 10; z++)
+            for (var y = FLOOR + 1; y <= FLOOR + 5; y++) world.blocks.put(key(3, y, z), Kind.SOLID);
         final var flyer = new PathFinder(world.server(), world.proxy(), 0.6, 0.6, 0.3, false, PathFinder.Swimming.SURFACE, 48, false, true, false, Map.of());
         final var path = flyer.find(new Location(world.proxy(), 0.5, FLOOR + 1, 0.5), new Location(world.proxy(), 6.5, FLOOR + 1, 0.5), 0);
         assertTrue(path.reaches(), "did not fly over the wall");
@@ -331,7 +342,8 @@ class PathFinderTest {
         final var world = new FakeWorld();
         world.floor(-10, 10);
         // a five block high wall across the whole floor, with a ladder on it and the target on top
-        for (var z = -10; z <= 10; z++) for (var y = FLOOR + 1; y <= FLOOR + 5; y++) world.blocks.put(key(3, y, z), Kind.SOLID);
+        for (var z = -10; z <= 10; z++)
+            for (var y = FLOOR + 1; y <= FLOOR + 5; y++) world.blocks.put(key(3, y, z), Kind.SOLID);
         for (var y = FLOOR + 1; y <= FLOOR + 5; y++) world.blocks.put(key(2, y, 0), Kind.LADDER);
         final var path = finder(world, false).find(new Location(world.proxy(), 0.5, FLOOR + 1, 0.5), new Location(world.proxy(), 3.5, FLOOR + 6, 0.5), 0);
         assertTrue(path.reaches(), "did not climb the ladder");
@@ -342,8 +354,10 @@ class PathFinderTest {
     void climbsDownLadders() {
         final var world = new FakeWorld();
         // solid ground from the shaft bottom up to the floor, with a one block shaft and a ladder on its wall
-        for (var x = -10; x <= 10; x++) for (var z = -10; z <= 10; z++) for (var y = FLOOR - 6; y <= FLOOR; y++)
-            world.blocks.put(key(x, y, z), Kind.SOLID);
+        for (var x = -10; x <= 10; x++)
+            for (var z = -10; z <= 10; z++)
+                for (var y = FLOOR - 6; y <= FLOOR; y++)
+                    world.blocks.put(key(x, y, z), Kind.SOLID);
         for (var y = FLOOR - 5; y <= FLOOR; y++) world.blocks.put(key(2, y, 0), Kind.LADDER);
         final var path = finder(world, false).find(new Location(world.proxy(), 0.5, FLOOR + 1, 0.5), new Location(world.proxy(), 2.5, FLOOR - 5, 0.5), 0);
         assertTrue(path.reaches(), "did not climb down the ladder: " + path.nodes().stream()
@@ -394,7 +408,8 @@ class PathFinderTest {
                 {30, 67, 177}, {31, 67, 177}, {31, 67, 178}, {31, 67, 179}, {31, 67, 180}, {31, 67, 181},
                 {31, 68, 181}, {31, 68, 182}, {31, 69, 182}, {31, 69, 183}, {31, 70, 183}, {31, 71, 184},
                 {31, 72, 185}, {32, 72, 185}, {33, 72, 185}, {34, 72, 185}, {35, 72, 185}, {31, 72, 186}, {31, 73, 186}
-        }) world.blocks.put(key(block[0], block[1], block[2]), Kind.SOLID);
+        })
+            world.blocks.put(key(block[0], block[1], block[2]), Kind.SOLID);
         for (var y = 64; y <= 67; y++) world.blocks.put(key(32, y, 177), Kind.LADDER);
         return world;
     }
@@ -406,7 +421,7 @@ class PathFinderTest {
         assertTrue(path.reaches(), "did not reach the goal: " + describe(path.nodes()));
         // off the top of the ladder straight onto the ridge, never onto the top of the ladder
         assertTrue(path.nodes().stream().noneMatch(location -> location.getBlockX() == 32 && location.getBlockZ() == 177
-                                                               && location.getBlockY() >= 68), "stood on top of the ladder: " + describe(path.nodes()));
+                && location.getBlockY() >= 68), "stood on top of the ladder: " + describe(path.nodes()));
     }
 
     // the second setup in game: twisting vines and a ladder next to each other on a pillar, the target on top
@@ -444,13 +459,19 @@ class PathFinderTest {
     // a ten block high cliff with a pool of water below its edge and a long way around
     private static FakeWorld cliff() {
         final var world = new FakeWorld();
-        for (var x = -20; x <= 20; x++) for (var z = -20; z <= 20; z++) world.blocks.put(key(x, FLOOR - 10, z), Kind.SOLID);
-        for (var x = -20; x <= 0; x++) for (var z = -20; z <= 20; z++) for (var y = FLOOR - 9; y <= FLOOR; y++)
-            world.blocks.put(key(x, y, z), Kind.SOLID);
+        for (var x = -20; x <= 20; x++)
+            for (var z = -20; z <= 20; z++) world.blocks.put(key(x, FLOOR - 10, z), Kind.SOLID);
+        for (var x = -20; x <= 0; x++)
+            for (var z = -20; z <= 20; z++)
+                for (var y = FLOOR - 9; y <= FLOOR; y++)
+                    world.blocks.put(key(x, y, z), Kind.SOLID);
         // stairs down at the far end
-        for (var step = 0; step < 10; step++) for (var x = 1; x <= 1 + step; x++) world.blocks.put(key(x, FLOOR - 1 - step, 20), Kind.SOLID);
-        for (var x = 1; x <= 3; x++) for (var z = -1; z <= 1; z++) for (var y = FLOOR - 9; y <= FLOOR - 7; y++)
-            world.blocks.put(key(x, y, z), Kind.WATER);
+        for (var step = 0; step < 10; step++)
+            for (var x = 1; x <= 1 + step; x++) world.blocks.put(key(x, FLOOR - 1 - step, 20), Kind.SOLID);
+        for (var x = 1; x <= 3; x++)
+            for (var z = -1; z <= 1; z++)
+                for (var y = FLOOR - 9; y <= FLOOR - 7; y++)
+                    world.blocks.put(key(x, y, z), Kind.WATER);
         return world;
     }
 
@@ -462,11 +483,11 @@ class PathFinderTest {
         final var swimmer = finder(world, false, PathFinder.Swimming.SURFACE).find(from, to, 0);
         assertTrue(swimmer.reaches(), "did not reach the goal: " + describe(swimmer.nodes()));
         assertTrue(swimmer.nodes().stream().anyMatch(location -> location.getBlockX() >= 1 && location.getBlockX() <= 3
-                                                                  && Math.abs(location.getBlockZ()) <= 1), "did not drop into the water: " + describe(swimmer.nodes()));
+                && Math.abs(location.getBlockZ()) <= 1), "did not drop into the water: " + describe(swimmer.nodes()));
 
         final var sinker = finder(world, false, PathFinder.Swimming.SINK).find(from, to, 0);
         assertTrue(sinker.nodes().stream().noneMatch(location -> location.getBlockX() >= 1 && location.getBlockX() <= 3
-                                                                 && Math.abs(location.getBlockZ()) <= 1 && location.getY() < FLOOR - 3),
+                        && Math.abs(location.getBlockZ()) <= 1 && location.getY() < FLOOR - 3),
                 "dropped into the water without being able to swim");
     }
 
@@ -645,7 +666,8 @@ class PathFinderTest {
                             case FIRE -> Material.FIRE;
                         };
                         case "getBlockData" -> door;
-                        case "getBoundingBox" -> collides ? new BoundingBox(x, y, z, x + 1, y + 1, z + 1) : new BoundingBox();
+                        case "getBoundingBox" ->
+                                collides ? new BoundingBox(x, y, z, x + 1, y + 1, z + 1) : new BoundingBox();
                         default -> throw new UnsupportedOperationException(method.getName());
                     });
         }

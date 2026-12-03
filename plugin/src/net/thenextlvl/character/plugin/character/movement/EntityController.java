@@ -1,7 +1,7 @@
 package net.thenextlvl.character.plugin.character.movement;
 
-import io.papermc.paper.registry.RegistryAccess;
 import io.papermc.paper.datacomponent.DataComponentTypes;
+import io.papermc.paper.registry.RegistryAccess;
 import io.papermc.paper.registry.RegistryKey;
 import io.papermc.paper.registry.TypedKey;
 import net.thenextlvl.character.event.CharacterAttackEvent;
@@ -519,8 +519,8 @@ public final class EntityController {
     // like vanilla's Player#canCriticalAttack, falling onto the target, but not while climbing, swimming, riding, blind or sprinting
     private boolean canCriticalAttack(final LivingEntity living) {
         return living.getFallDistance() > 0 && !living.isOnGround() && !isOnClimbable(living.getLocation())
-               && !living.isInWater() && !living.isInsideVehicle() && !living.hasPotionEffect(PotionEffectType.BLINDNESS)
-               && !sprinting;
+                && !living.isInWater() && !living.isInsideVehicle() && !living.hasPotionEffect(PotionEffectType.BLINDNESS)
+                && !sprinting;
     }
 
     // like vanilla's Player#isSweepAttack, on the ground, not faster than walking, with a sword
@@ -611,8 +611,8 @@ public final class EntityController {
         if (cause == null) return false;
         final var source = cause.getDamageSource();
         return source.getCausingEntity() != null || source.getDirectEntity() != null
-               || cause.getCause() == EntityDamageEvent.DamageCause.BLOCK_EXPLOSION
-               || cause.getCause() == EntityDamageEvent.DamageCause.ENTITY_EXPLOSION;
+                || cause.getCause() == EntityDamageEvent.DamageCause.BLOCK_EXPLOSION
+                || cause.getCause() == EntityDamageEvent.DamageCause.ENTITY_EXPLOSION;
     }
 
     private void stop() {
@@ -933,8 +933,8 @@ public final class EntityController {
 
         final Location wanted;
         if (pathIndex < path.size()) wanted = path.get(pathIndex);
-            // the path ended at the goal, walk the last bit to the exact target,
-            // a path that ends before the goal stops there, instead of pushing into whatever is in the way
+        // the path ended at the goal, walk the last bit to the exact target,
+        // a path that ends before the goal stops there, instead of pushing into whatever is in the way
         else if (pathReaches && horizontalDistance(current, target) <= DIRECT_APPROACH_DISTANCE) wanted = target;
         else if (climbsWalls()) wanted = target;
         else {
@@ -1229,7 +1229,8 @@ public final class EntityController {
             // but while it still stands on the top of a ladder, it moves to the middle of it to drop in
             if (dy < -0.5 && (PathFinder.isClimbable(current.getBlock())
                     || PathFinder.isClimbable(current.getBlock().getRelative(0, -1, 0)))) {
-                if (PathFinder.isClimbable(current.getBlock()) && !entity.isOnGround()) return hugLadder(current, modifier, false);
+                if (PathFinder.isClimbable(current.getBlock()) && !entity.isOnGround())
+                    return hugLadder(current, modifier, false);
                 final var distance = Math.sqrt(horizontalSquared);
                 if (!entity.isOnGround() || distance < 0.01) return new Vector();
                 final var speed = Math.min(speed(modifier, false), distance);
@@ -1268,7 +1269,8 @@ public final class EntityController {
             climbing = dy > 0;
             // climb until level with the wanted position, vanilla only steps up blocks on the ground,
             // moving sideways off the ladder or vine before that would make it fall
-            if (dy > CLIMB_TOLERANCE && PathFinder.isClimbable(current.getBlock())) return hugLadder(current, modifier, true);
+            if (dy > CLIMB_TOLERANCE && PathFinder.isClimbable(current.getBlock()))
+                return hugLadder(current, modifier, true);
             final var distance = Math.sqrt(horizontalSquared);
             final var speed = Math.min(speed(modifier, false), distance);
             return new Vector(dx / distance * speed, 0, dz / distance * speed);
@@ -1343,9 +1345,11 @@ public final class EntityController {
         final var height = leapHeight();
         if (height == 0 || leaping || attackCooldown > 0 || !entity.isOnGround()) return;
         final var distance = current.distanceSquared(target.getLocation());
-        if ((!inReach && distance < 4) || distance > 16 || ThreadLocalRandom.current().nextInt(LEAP_CHANCE) != 0) return;
+        if ((!inReach && distance < 4) || distance > 16 || ThreadLocalRandom.current().nextInt(LEAP_CHANCE) != 0)
+            return;
         final var leap = target.getLocation().toVector().subtract(current.toVector()).setY(0);
-        if (leap.lengthSquared() > 1.0E-7) leap.normalize().multiply(0.4).add(entity.getVelocity().setY(0).multiply(0.2));
+        if (leap.lengthSquared() > 1.0E-7)
+            leap.normalize().multiply(0.4).add(entity.getVelocity().setY(0).multiply(0.2));
         velocity.setX(leap.getX()).setY(height).setZ(leap.getZ());
         jumping = false;
         leaping = true;
@@ -1439,7 +1443,8 @@ public final class EntityController {
             final var speed = (attribute != null ? attribute.getValue() : 0) * modifier * land;
             return water ? WATER_SPEED * speed : MOB_GROUND_SPEED * speed * speed;
         }
-        if (water) return swimmingSpeed(attribute != null ? attribute.getValue() : Attribute.MOVEMENT_SPEED.getDefaultValue()) * modifier;
+        if (water)
+            return swimmingSpeed(attribute != null ? attribute.getValue() : Attribute.MOVEMENT_SPEED.getDefaultValue()) * modifier;
         final var relative = attribute != null ? attribute.getValue() / Attribute.MOVEMENT_SPEED.getDefaultValue() : 1;
         return WALKING_SPEED * relative * modifier * (sprinting ? SPRINTING_MULTIPLIER : 1);
     }
@@ -1496,7 +1501,7 @@ public final class EntityController {
         final var swim = swimmingPose != null
                 ? sprinting && entity.isInWater() && !entity.isInsideVehicle()
                 : sprinting && entity.isInWater() && !entity.isInsideVehicle()
-                  && PathFinder.isWater(current.getBlock()) && waterDepth(current) > waterJumpThreshold();
+                && PathFinder.isWater(current.getBlock()) && waterDepth(current) > waterJumpThreshold();
         if (swim && swimmingPose == null) {
             standingHeight = entity.getHeight();
             standingEyeHeight = eyeHeight();
@@ -1523,7 +1528,8 @@ public final class EntityController {
             slowDown += (0.54600006 - slowDown) * efficiency;
             input += (movementSpeed - input) * efficiency;
         }
-        if (entity instanceof final LivingEntity living && living.hasPotionEffect(PotionEffectType.DOLPHINS_GRACE)) slowDown = 0.96;
+        if (entity instanceof final LivingEntity living && living.hasPotionEffect(PotionEffectType.DOLPHINS_GRACE))
+            slowDown = 0.96;
         return 0.98 * input * slowDown / (1 - slowDown);
     }
 
@@ -1577,7 +1583,7 @@ public final class EntityController {
             malus.put(PathFinder.PathType.FIRE_IN_NEIGHBOR, 16f);
         }
         if (entity instanceof WaterMob || entity instanceof Axolotl || entity instanceof Turtle
-            || entity instanceof Drowned || entity instanceof Guardian || entity instanceof Chicken) {
+                || entity instanceof Drowned || entity instanceof Guardian || entity instanceof Chicken) {
             malus.put(PathFinder.PathType.WATER, 0f);
         }
         switch (entity) {
@@ -1752,11 +1758,12 @@ public final class EntityController {
         return switch (target) {
             case final Target.Viewer ignored -> viewer;
             case final Target.OfPlayer ofPlayer -> plugin.getServer().getPlayer(ofPlayer.player());
-            case final Target.NearestPlayer nearest -> viewer == null ? null : origin.getNearbyPlayers(nearest.radius()).stream()
-                    .filter(player -> player.getGameMode() != GameMode.SPECTATOR)
-                    .filter(player -> player.equals(viewer) || viewer.canSee(player))
-                    .min(Comparator.comparingDouble(player -> player.getLocation().distanceSquared(origin)))
-                    .orElse(null);
+            case final Target.NearestPlayer nearest ->
+                    viewer == null ? null : origin.getNearbyPlayers(nearest.radius()).stream()
+                            .filter(player -> player.getGameMode() != GameMode.SPECTATOR)
+                            .filter(player -> player.equals(viewer) || viewer.canSee(player))
+                            .min(Comparator.comparingDouble(player -> player.getLocation().distanceSquared(origin)))
+                            .orElse(null);
             case final Target.Position ignored -> null;
         };
     }

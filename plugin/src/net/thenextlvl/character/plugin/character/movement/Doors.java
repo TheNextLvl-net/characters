@@ -140,6 +140,6 @@ public final class Doors {
     private static boolean isClose(final Entity entity, final Location door) {
         final var center = door.clone().add(0.5, 0.5, 0.5);
         return entity.getWorld().equals(door.getWorld())
-               && entity.getLocation().distanceSquared(center) <= CLOSE_DISTANCE * CLOSE_DISTANCE;
+                && entity.getLocation().distanceSquared(center) <= CLOSE_DISTANCE * CLOSE_DISTANCE;
     }
 }

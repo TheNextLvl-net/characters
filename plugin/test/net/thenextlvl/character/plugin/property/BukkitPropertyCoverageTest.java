@@ -70,11 +70,13 @@ class BukkitPropertyCoverageTest {
             if (!pairs.containsKey(entry) && !isMethod(types, entry))
                 problems.add("alias " + entry + " is neither an API pair nor a method (anymore)");
             if (!keys.contains(key)) problems.add("alias " + entry + " points to unknown property " + key);
-            if (covered.containsKey(entry)) problems.add("alias " + entry + " is redundant, it already matches by convention");
+            if (covered.containsKey(entry))
+                problems.add("alias " + entry + " is redundant, it already matches by convention");
         });
         coverage.ignored().keySet().forEach(entry -> {
             if (!pairs.containsKey(entry)) problems.add("ignored entry " + entry + " does not exist (anymore)");
-            if (covered.containsKey(entry)) problems.add("ignored entry " + entry + " is covered by " + covered.get(entry));
+            if (covered.containsKey(entry))
+                problems.add("ignored entry " + entry + " is covered by " + covered.get(entry));
         });
 
         final var missing = new TreeSet<String>();
@@ -171,7 +173,7 @@ class BukkitPropertyCoverageTest {
     private static boolean isAccessorPrefix(final String name) {
         for (final var prefix : List.of("set", "get", "is", "has"))
             if (name.startsWith(prefix) && name.length() > prefix.length()
-                && Character.isUpperCase(name.charAt(prefix.length()))) return true;
+                    && Character.isUpperCase(name.charAt(prefix.length()))) return true;
         return false;
     }
 

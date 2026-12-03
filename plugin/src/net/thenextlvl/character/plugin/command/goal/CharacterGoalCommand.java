@@ -97,7 +97,7 @@ public final class CharacterGoalCommand extends BrigadierCommand {
 
     private static boolean clashes(final Goal existing, final Goal goal) {
         return (existing instanceof MovementGoal && goal instanceof MovementGoal)
-               || (existing instanceof LookAtGoal && goal instanceof LookAtGoal);
+                || (existing instanceof LookAtGoal && goal instanceof LookAtGoal);
     }
 
     private ArgumentBuilder<CommandSourceStack, ?> clear() {
@@ -162,7 +162,7 @@ public final class CharacterGoalCommand extends BrigadierCommand {
             case final LookAtGoal lookAt -> "look at " + describe(lookAt.target()) + " (range " + lookAt.range() + ")";
             case final LookAroundGoal ignored -> "look around";
             case final FollowGoal follow -> "follow " + describe(follow.target())
-                                            + " (distance " + follow.distance() + ", range " + follow.range() + ")";
+                    + " (distance " + follow.distance() + ", range " + follow.range() + ")";
             case final AttackGoal attack -> "attack " + describe(attack.target()) + " (range " + attack.range() + ")";
             case final WanderGoal wander -> "wander (radius " + wander.radius() + ")";
             case final PatrolGoal patrol -> "patrol (" + patrol.points().size() + " points)";

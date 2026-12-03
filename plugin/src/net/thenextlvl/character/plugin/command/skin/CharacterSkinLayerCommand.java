@@ -15,8 +15,8 @@ import net.thenextlvl.character.Character;
 import net.thenextlvl.character.plugin.CharacterPlugin;
 import net.thenextlvl.character.plugin.command.brigadier.BrigadierCommand;
 import net.thenextlvl.character.plugin.model.SkinLayer;
-import org.jspecify.annotations.NullMarked;
 import net.thenextlvl.character.property.EntityProperties;
+import org.jspecify.annotations.NullMarked;
 
 import static net.thenextlvl.character.plugin.command.CharacterCommand.mannequinCharacterArgument;
 

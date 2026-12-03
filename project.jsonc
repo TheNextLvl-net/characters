@@ -1,4 +1,3 @@
-// Imported from Gradle by `jpm import`. Edit freely; jpm does not read the Gradle build anymore.
 {
   "$schema": "https://github.com/java-package-manager/jpm/releases/latest/download/project.schema.json",
   "name": "characters",

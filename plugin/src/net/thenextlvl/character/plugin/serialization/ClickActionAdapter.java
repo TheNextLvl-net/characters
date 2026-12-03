@@ -1,10 +1,10 @@
 package net.thenextlvl.character.plugin.serialization;
 
-import net.thenextlvl.character.notification.NotificationTrigger;
-import net.thenextlvl.character.notification.NotificationType;
 import net.thenextlvl.character.action.ActionType;
 import net.thenextlvl.character.action.ClickAction;
 import net.thenextlvl.character.action.ClickType;
+import net.thenextlvl.character.notification.NotificationTrigger;
+import net.thenextlvl.character.notification.NotificationType;
 import net.thenextlvl.nbt.serialization.ParserException;
 import net.thenextlvl.nbt.serialization.TagAdapter;
 import net.thenextlvl.nbt.serialization.TagDeserializationContext;
@@ -56,13 +56,14 @@ public final class ClickActionAdapter implements TagAdapter<ClickAction<?>> {
         final var builder = CompoundTag.builder();
         action.getPermission().ifPresent(permission -> builder.put("permission", permission));
         if (!action.getCooldown().isZero()) builder.put("cooldown", action.getCooldown().toMillis());
-        if (!action.getNotifications().isEmpty()) builder.put("notifications", ListTag.of(action.getNotifications().stream()
-                .map(notification -> (Tag) CompoundTag.builder()
-                        .put("trigger", context.serialize(notification.trigger(), NotificationTrigger.class))
-                        .put("type", context.serialize(notification.type(), NotificationType.class))
-                        .put("input", context.serialize(notification.input(), notification.type().getType()))
-                        .build())
-                .toList()));
+        if (!action.getNotifications().isEmpty())
+            builder.put("notifications", ListTag.of(action.getNotifications().stream()
+                    .map(notification -> (Tag) CompoundTag.builder()
+                            .put("trigger", context.serialize(notification.trigger(), NotificationTrigger.class))
+                            .put("type", context.serialize(notification.type(), NotificationType.class))
+                            .put("input", context.serialize(notification.input(), notification.type().getType()))
+                            .build())
+                    .toList()));
         builder.put("actionType", context.serialize(action.getActionType()));
         final var types = ListTag.<StringTag>builder().contentType(StringTag.ID);
         for (final var type : action.getClickTypes()) types.add(StringTag.of(type.name()));

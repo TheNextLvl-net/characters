@@ -13,7 +13,8 @@ public final class CharacterListener implements Listener {
     public void onPlayerCharacterInteract(final PlayerCharacterInteractEvent event) {
         ((PaperCharacter) event.getCharacter()).interact(event.getPlayer(), event.getClickType());
         event.getCharacter().forEachAction((name, action) -> {
-            if (action.isSupportedClickType(event.getClickType())) action.invoke(event.getCharacter(), event.getPlayer());
+            if (action.isSupportedClickType(event.getClickType()))
+                action.invoke(event.getCharacter(), event.getPlayer());
         });
     }
 }

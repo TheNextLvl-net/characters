@@ -141,7 +141,10 @@ public final class PropertyAccessors {
             bool(EntityProperties.CAT_LYING_DOWN, Cat::isLyingDown, Cat::setLyingDown),
             property(EntityProperties.CAT_VARIANT, Cat::getCatType, Cat::setCatType, ArgumentTypes.resource(RegistryKey.CAT_VARIANT)),
 
-            bool(EntityProperties.ALLAY_DANCING, Allay::isDancing, (allay, dancing) -> { if (dancing) allay.startDancing(); else allay.stopDancing(); }),
+            bool(EntityProperties.ALLAY_DANCING, Allay::isDancing, (allay, dancing) -> {
+                if (dancing) allay.startDancing();
+                else allay.stopDancing();
+            }),
             bool(EntityProperties.ALLAY_CAN_DUPLICATE, Allay::canDuplicate, Allay::setCanDuplicate),
             longInteger(EntityProperties.ALLAY_DUPLICATION_COOLDOWN, Allay::getDuplicationCooldown, Allay::setDuplicationCooldown),
 

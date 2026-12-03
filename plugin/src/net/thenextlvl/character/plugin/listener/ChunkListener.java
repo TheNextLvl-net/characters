@@ -43,7 +43,8 @@ public final class ChunkListener implements Listener {
                     if (isInChunk(entity, chunk)) {
                         // the entity left the character's location, respawn it there if the player can still see it
                         if (home) character.despawn(player);
-                        else character.despawn(player).thenCompose(ignored -> ((PaperCharacter) character).updateVisibility(player));
+                        else
+                            character.despawn(player).thenCompose(ignored -> ((PaperCharacter) character).updateVisibility(player));
                     } else if (home && !isVisible(entity, player)) {
                         character.despawn(player);
                     }

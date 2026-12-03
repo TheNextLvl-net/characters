@@ -1,9 +1,9 @@
 package net.thenextlvl.character.action;
 
-import net.thenextlvl.character.CharacterAnimation;
 import net.kyori.adventure.sound.Sound;
 import net.kyori.adventure.title.Title;
 import net.thenextlvl.binder.StaticBinder;
+import net.thenextlvl.character.CharacterAnimation;
 import org.bukkit.EntityEffect;
 import org.bukkit.Location;
 import org.jetbrains.annotations.ApiStatus;

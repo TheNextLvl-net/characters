@@ -53,7 +53,8 @@ class SynchedEntityDataCoverageTest {
         coverage.aliases().forEach((field, mapped) -> {
             if (!fields.contains(field)) problems.add("mapped field " + field + " does not exist (anymore)");
             for (final var key : mapped.split(",")) {
-                if (!keys.contains(key.strip())) problems.add("field " + field + " points to unknown property " + key.strip());
+                if (!keys.contains(key.strip()))
+                    problems.add("field " + field + " points to unknown property " + key.strip());
             }
         });
         coverage.ignored().keySet().forEach(field -> {

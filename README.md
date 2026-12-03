@@ -15,12 +15,12 @@ This plugin makes it simple!
 
 ## Features
 
-- **Fully Customizable In-Game** – No configuration required, edit NPCs directly in-game  
-- **Advanced Click Actions** – Define custom interactions for your NPCs  
-- **Simple Yet Powerful API** – Perfect for developers to extend functionality  
+- **Fully Customizable In-Game** – No configuration required, edit NPCs directly in-game
+- **Advanced Click Actions** – Define custom interactions for your NPCs
+- **Simple Yet Powerful API** – Perfect for developers to extend functionality
 - **Custom Skins** – Upload skins from **files or URLs** with ease
-- **NPC Combat** – Give NPCs **weapons**, **health**, and **attack behaviors**  
-- **Custom AI Goals** – Make NPCs **chase players**, **guard areas**, or **look at the nearest player**  
+- **NPC Combat** – Give NPCs **weapons**, **health**, and **attack behaviors**
+- **Custom AI Goals** – Make NPCs **chase players**, **guard areas**, or **look at the nearest player**
 - **Advanced Movement** – **patrolling, following**, or **roaming behaviors**
 - **Per-viewer appearance** – One character can have different appearances for each viewer
 - **Per-viewer behavior** – One character can perform multiple actions at once for each viewer

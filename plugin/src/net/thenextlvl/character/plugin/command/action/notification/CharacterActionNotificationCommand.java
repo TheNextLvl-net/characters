@@ -190,22 +190,22 @@ public final class CharacterActionNotificationCommand extends BrigadierCommand {
 
     private static String editCommand(final Character character, final String actionName, final Notification<?> notification) {
         return "/character action notification set " + character.getName() + " " + actionName + " "
-               + notification.trigger().getName() + " " + notification.type().getName() + " " + toString(notification.input());
+                + notification.trigger().getName() + " " + notification.type().getName() + " " + toString(notification.input());
     }
 
     private static String toString(final Object input) {
         return switch (input) {
             case final UnparsedTitle title -> {
                 final var string = StringArgumentType.escapeIfRequired(title.title()) + " "
-                                   + StringArgumentType.escapeIfRequired(title.subtitle());
+                        + StringArgumentType.escapeIfRequired(title.subtitle());
                 final var times = title.times();
                 if (times == null) yield string;
                 yield string + " " + times.fadeIn().toMillis() / 1000d + "s "
-                      + times.stay().toMillis() / 1000d + "s "
-                      + times.fadeOut().toMillis() / 1000d + "s";
+                        + times.stay().toMillis() / 1000d + "s "
+                        + times.fadeOut().toMillis() / 1000d + "s";
             }
             case final Sound sound -> sound.name().asString() + " " + sound.source().name().toLowerCase()
-                                      + " " + sound.volume() + " " + sound.pitch();
+                    + " " + sound.volume() + " " + sound.pitch();
             default -> String.valueOf(input);
         };
     }

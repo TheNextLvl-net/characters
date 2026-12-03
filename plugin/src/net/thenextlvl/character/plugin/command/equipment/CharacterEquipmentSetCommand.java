@@ -9,12 +9,12 @@ import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.thenextlvl.character.Character;
 import net.thenextlvl.character.plugin.CharacterPlugin;
 import net.thenextlvl.character.plugin.command.brigadier.SimpleCommand;
+import net.thenextlvl.character.property.EntityProperties;
+import net.thenextlvl.character.property.EquipmentSnapshot;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.NullMarked;
-import net.thenextlvl.character.property.EntityProperties;
-import net.thenextlvl.character.property.EquipmentSnapshot;
 
 import static net.thenextlvl.character.plugin.command.CharacterCommand.characterArgument;
 import static net.thenextlvl.character.plugin.command.equipment.CharacterEquipmentCommand.equipmentSlotArgument;
