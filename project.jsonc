@@ -3,7 +3,7 @@
   "name": "characters",
   "url": "https://github.com/TheNextLvl-net/characters",
   "license": "GPL-3.0-or-later",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "workspace": [
     "api",
     "plugin"
