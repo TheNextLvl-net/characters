@@ -1,0 +1,9 @@
+{
+  "javadoc": true,
+  "repositories": {
+    "thenextlvl": {
+      "url": "https://repo.thenextlvl.net/releases",
+      "snapshots": "https://repo.thenextlvl.net/snapshots"
+    }
+  }
+}

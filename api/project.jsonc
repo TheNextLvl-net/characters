@@ -10,16 +10,5 @@
   },
   "dev": {
     "io.papermc.paper:paper-api": "26.3.build.238-stable"
-  },
-  "extensions": {
-    "publish": {
-      "javadoc": true,
-      "repositories": {
-        "thenextlvl": {
-          "url": "https://repo.thenextlvl.net/releases",
-          "snapshots": "https://repo.thenextlvl.net/snapshots"
-        }
-      }
-    }
   }
 }

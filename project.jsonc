@@ -15,5 +15,8 @@
     "https://repo.papermc.io/repository/maven-public/",
     "https://repo.thenextlvl.net/releases/",
     "https://repo.thenextlvl.net/snapshots/"
-  ]
+  ],
+  "extensions": {
+    "github:java-package-manager/jpm-publish": "^0.4.1"
+  }
 }
