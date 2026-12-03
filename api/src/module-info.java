@@ -15,7 +15,6 @@ module net.thenextlvl.characters {
     requires net.kyori.adventure.key;
     requires net.kyori.adventure.text.minimessage;
     requires net.thenextlvl.binder;
-    requires org.bukkit;
     requires org.joml;
 
     requires static org.jetbrains.annotations;
