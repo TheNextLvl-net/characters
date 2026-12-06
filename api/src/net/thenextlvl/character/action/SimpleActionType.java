@@ -54,16 +54,19 @@ final class SimpleActionType<T> implements ActionType<T> {
             this.name = name;
         }
 
+        @Override
         public Builder<T> action(final Action<T> action) {
             this.action = action;
             return this;
         }
 
+        @Override
         public Builder<T> applicable(final BiPredicate<T, Character> applicable) {
             this.applicable = applicable;
             return this;
         }
 
+        @Override
         public ActionType<T> build() throws IllegalArgumentException {
             Preconditions.checkArgument(action != null, "action is null");
             return new SimpleActionType<>(name, type, action, applicable);

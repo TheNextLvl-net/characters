@@ -484,7 +484,7 @@ public final class CharacterPlugin extends JavaPlugin {
             try (final var inputStream = NBTInputStream.create(file)) {
                 return load(inputStream, world);
             } catch (final Exception e) {
-                final var backup = file.resolveSibling(file.getFileName().toString() + "_old");
+                final var backup = file.resolveSibling(file.getFileName() + "_old");
                 if (!Files.isRegularFile(backup)) throw e;
                 getComponentLogger().warn("Failed to load character from {}", file, e);
                 getComponentLogger().warn("Falling back to {}", backup);

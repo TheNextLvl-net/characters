@@ -56,19 +56,6 @@ final class CharacterAttributeCommand extends BrigadierCommand {
         return Commands.literal("set").then(tree);
     }
 
-    // private <E, T> ArgumentBuilder<CommandSourceStack, ?> resetAttribute(AttributeType<E, T> attribute) {
-    //     return Commands.literal(attribute.key().asString()).executes(context -> {
-    //         var character = context.getArgument("character", Character.class);
-    //         var success = character.setAttributeValue(attribute, null);
-    //         var message = success ? "character.attribute" : "nothing.changed";
-    //         plugin.bundle().sendMessage(context.getSource().getSender(), message,
-    //                 Placeholder.unparsed("attribute", attribute.key().asString()),
-    //                 Placeholder.unparsed("character", character.getName()),
-    //                 Placeholder.unparsed("value", character.getAttributeValue(attribute).map(Object::toString).orElse("null")));
-    //         return success ? Command.SINGLE_SUCCESS : 0;
-    //     });
-    // }
-
     private <E, T> @Nullable ArgumentBuilder<CommandSourceStack, ?> setAttribute(final PropertyAccessor<E, T> accessor) {
         if (accessor.argumentType() == null) return null;
         final var property = accessor.property();

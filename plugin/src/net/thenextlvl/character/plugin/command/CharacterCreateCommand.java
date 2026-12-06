@@ -24,11 +24,11 @@ final class CharacterCreateCommand extends SimpleCommand {
     public static LiteralArgumentBuilder<CommandSourceStack> create(final CharacterPlugin plugin) {
         final var command = new CharacterCreateCommand(plugin);
         return command.create().then(nameArgument(plugin)
-                .then(typeArgument(plugin).executes(command))
+                .then(typeArgument().executes(command))
                 .executes(command));
     }
 
-    private static RequiredArgumentBuilder<CommandSourceStack, EntityType> typeArgument(final CharacterPlugin plugin) {
+    private static RequiredArgumentBuilder<CommandSourceStack, EntityType> typeArgument() {
         return Commands.argument("type", ArgumentTypes.resource(RegistryKey.ENTITY_TYPE));
     }
 
