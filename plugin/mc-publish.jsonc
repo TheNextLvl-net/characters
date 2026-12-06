@@ -1,0 +1,22 @@
+{
+  "$schema": "https://github.com/java-package-manager/mc-publish/releases/latest/download/mc-publish.schema.json",
+  "modrinth": {
+    "project": "oeBa7ep1",
+    "loaders": ["paper", "folia"],
+    "gameVersions": ["1.21.11", "26.1", "26.1.1", "26.1.2", "26.2", "26.3"],
+    "body": "../README.md",
+    "dependencies": [
+      { "project": "miniplaceholders", "type": "optional" },
+      { "project": "placeholderapi", "type": "optional" }
+    ]
+  },
+  "hangar": {
+    "project": "Characters",
+    "platforms": { "paper": ["1.21.11", "26.1", "26.1.1", "26.1.2", "26.2", "26.3"] },
+    "dependencies": [
+      { "name": "MiniPlaceholders", "required": false },
+      { "name": "PlaceholderAPI", "required": false }
+    ]
+  },
+  "github": {}
+}

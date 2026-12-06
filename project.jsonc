@@ -16,8 +16,9 @@
     "https://repo.thenextlvl.net/snapshots/"
   ],
   "extensions": {
-    "github:java-package-manager/jpm-publish": "^0.6.0",
-    "github:java-package-manager/jpm-changeset": "^0.5.0",
-    "github:java-package-manager/jpm-format": "^0.10.0"
+    "github:java-package-manager/maven-publish": "^0.8.0",
+    "github:java-package-manager/jpm-changeset": "^0.7.0",
+    "github:java-package-manager/jpm-format": "^0.11.0",
+    "github:java-package-manager/mc-publish": "^0.6.0"
   }
 }
