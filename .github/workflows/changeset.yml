@@ -18,5 +18,9 @@ jobs:
           app-client-id: ${{ vars.CHANGESET_APP_CLIENT_ID }}
           app-private-key: ${{ secrets.CHANGESET_APP_PRIVATE_KEY }}
         env:
-          JPM_PUBLISH_USERNAME: ${{ secrets.REPOSITORY_USER }}
-          JPM_PUBLISH_PASSWORD: ${{ secrets.REPOSITORY_TOKEN }}
+          MAVEN_PUBLISH_USERNAME: ${{ secrets.REPOSITORY_USER }}
+          MAVEN_PUBLISH_PASSWORD: ${{ secrets.REPOSITORY_TOKEN }}
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+          HANGAR_KEY: ${{ secrets.HANGAR_API_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          FASTSTATS_TOKEN: ${{ secrets.FASTSTATS_TOKEN }}
