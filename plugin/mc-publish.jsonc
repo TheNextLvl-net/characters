@@ -12,6 +12,7 @@
   },
   "hangar": {
     "project": "Characters",
+    "page": "../README.md",
     "platforms": { "paper": ["1.21.11", "26.1", "26.1.1", "26.1.2", "26.2", "26.3"] },
     "dependencies": [
       { "name": "MiniPlaceholders", "required": false },
