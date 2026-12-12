@@ -4,6 +4,8 @@
   "url": "https://github.com/TheNextLvl-net/characters",
   "license": "GPL-3.0-or-later",
   "version": "0.9.3",
+  "java": 25,
+  "target": 21,
   "workspace": [
     "api",
     "plugin"

@@ -3,8 +3,6 @@
   "$schema": "https://github.com/java-package-manager/jpm/releases/latest/download/project.schema.json",
   "name": "plugin",
   "version": "0.9.3",
-  "java": "25",
-  "target": "21",
   "package": "bundle",
   "dev": {
     "io.github.miniplaceholders:miniplaceholders-api": "^3.2.0",
@@ -36,9 +34,7 @@
     "dev.faststats": "net.thenextlvl.character.metrics.faststats",
     "org.mineskin": "net.thenextlvl.character.mineskin"
   },
-  "filter": [
-    "paper-plugin.yml",
-  ],
+  "filter": ["paper-plugin.yml"],
   "scripts": {
     "faststats-token": {
       "run": "mkdir -p \"$JPM_GENERATED/META-INF/faststats\" && printf %s \"${FASTSTATS_TOKEN:-$(cat faststats.token 2>/dev/null)}\" | tr -d '[:space:]' > \"$JPM_GENERATED/META-INF/faststats/Characters.token\"",
