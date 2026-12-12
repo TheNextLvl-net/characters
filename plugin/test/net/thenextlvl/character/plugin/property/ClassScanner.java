@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.jar.JarFile;
 import java.util.stream.Stream;
+import java.util.zip.ZipEntry;
 
 /**
  * Lists classes of a package (recursively) from the classpath entry that contains a given anchor class,
@@ -46,7 +47,7 @@ final class ClassScanner {
                         .toList();
             }
             try (final var jar = new JarFile(path.toFile())) {
-                return jar.stream().map(java.util.zip.ZipEntry::getName).toList();
+                return jar.stream().map(ZipEntry::getName).toList();
             }
         } catch (final IOException e) {
             throw new UncheckedIOException(e);
