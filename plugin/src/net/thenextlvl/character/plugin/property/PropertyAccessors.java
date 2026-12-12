@@ -128,7 +128,7 @@ public final class PropertyAccessors {
             property(EntityProperties.AREA_EFFECT_CLOUD_COLOR, AreaEffectCloud::getColor, AreaEffectCloud::setColor, new ColorArgumentType()),
             integer(EntityProperties.AREA_EFFECT_CLOUD_DURATION_ON_USE, AreaEffectCloud::getDurationOnUse, AreaEffectCloud::setDurationOnUse),
             integer(EntityProperties.AREA_EFFECT_CLOUD_DURATION, AreaEffectCloud::getDuration, AreaEffectCloud::setDuration),
-            enumeration(EntityProperties.AREA_EFFECT_CLOUD_PARTICLE, AreaEffectCloud::getParticle, (cloud, particle) -> cloud.setParticle(particle)),
+            enumeration(EntityProperties.AREA_EFFECT_CLOUD_PARTICLE, AreaEffectCloud::getParticle, AreaEffectCloud::setParticle),
             floating(EntityProperties.AREA_EFFECT_CLOUD_RADIUS, AreaEffectCloud::getRadius, AreaEffectCloud::setRadius),
             property(EntityProperties.AREA_EFFECT_CLOUD_REAPPLICATION_DELAY, AreaEffectCloud::getReapplicationDelay, AreaEffectCloud::setReapplicationDelay, ArgumentTypes.time()),
             property(EntityProperties.AREA_EFFECT_CLOUD_WAIT_TIME, AreaEffectCloud::getWaitTime, AreaEffectCloud::setWaitTime, ArgumentTypes.time()),
