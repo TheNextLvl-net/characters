@@ -4,7 +4,7 @@ main: "net.thenextlvl.character.plugin.CharacterPlugin"
 bootstrapper: "net.thenextlvl.character.plugin.CharacterBootstrap"
 api-version: "26.1"
 website: "https://thenextlvl.net/docs/characters"
-authors: [ "NonSwag" ]
+authors: ["NonSwag"]
 folia-supported: true
 dependencies:
   server:
@@ -40,46 +40,46 @@ permissions:
       - characters.command.tag
       - characters.command.teleport
       - characters.command.view-permission
-  characters.command: { }
+  characters.command: {}
   characters.command.action:
-    children: [ characters.command ]
+    children: [characters.command]
   characters.command.action.add:
-    children: [ characters.command.action ]
+    children: [characters.command.action]
   characters.command.action.cooldown:
-    children: [ characters.command.action ]
+    children: [characters.command.action]
   characters.command.action.list:
-    children: [ characters.command.action ]
+    children: [characters.command.action]
   characters.command.action.notification:
-    children: [ characters.command.action ]
+    children: [characters.command.action]
   characters.command.action.notification.list:
-    children: [ characters.command.action.notification ]
+    children: [characters.command.action.notification]
   characters.command.action.notification.remove:
-    children: [ characters.command.action.notification ]
+    children: [characters.command.action.notification]
   characters.command.action.notification.set:
-    children: [ characters.command.action.notification ]
+    children: [characters.command.action.notification]
   characters.command.action.permission:
-    children: [ characters.command.action ]
+    children: [characters.command.action]
   characters.command.action.remove:
-    children: [ characters.command.action ]
+    children: [characters.command.action]
   characters.command.attribute:
-    children: [ characters.command ]
+    children: [characters.command]
   characters.command.create:
-    children: [ characters.command ]
+    children: [characters.command]
   characters.command.delete:
-    children: [ characters.command ]
+    children: [characters.command]
   characters.command.equipment:
-    children: [ characters.command ]
+    children: [characters.command]
   characters.command.goal:
-    children: [ characters.command ]
+    children: [characters.command]
   characters.command.list:
-    children: [ characters.command ]
+    children: [characters.command]
   characters.command.save:
-    children: [ characters.command ]
+    children: [characters.command]
   characters.command.skin:
-    children: [ characters.command ]
+    children: [characters.command]
   characters.command.tag:
-    children: [ characters.command ]
+    children: [characters.command]
   characters.command.teleport:
-    children: [ characters.command ]
+    children: [characters.command]
   characters.command.view-permission:
-    children: [ characters.command ]
+    children: [characters.command]

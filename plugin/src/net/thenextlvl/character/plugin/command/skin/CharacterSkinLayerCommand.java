@@ -42,7 +42,6 @@ class CharacterSkinLayerCommand extends BrigadierCommand {
         return Commands.argument("layer", EnumArgumentType.of(SkinLayer.class, EnumStringCodec.lowerHyphen()));
     }
 
-    @SuppressWarnings("unchecked")
     private int toggle(final CommandContext<CommandSourceStack> context, final boolean visible) {
         final var character = context.getArgument("character", Character.class);
 

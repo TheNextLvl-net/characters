@@ -1,1 +1,6 @@
-{ "linter": { "rules": { "style": { "CodeBlock2Expr": "off" } } } }
+{
+  "linter": {
+    "quickFix": { "style": ["FullyQualifiedNameCanBeImported"] },
+    "rules": { "style": { "CodeBlock2Expr": "off" } }
+  }
+}
