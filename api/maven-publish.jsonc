@@ -8,6 +8,7 @@
     }
   },
   "sources": true,
+  "scm": "https://github.com/TheNextLvl-net/characters",
   "repositories": {
     "thenextlvl": {
       "url": "https://repo.thenextlvl.net/releases",
