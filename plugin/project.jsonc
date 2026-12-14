@@ -15,7 +15,7 @@
   "runtime": {
     "net.thenextlvl.core:paper": "^3.0.0",
     "net.thenextlvl.version-checker:modrinth-paper": "^1.0.1",
-    "net.thenextlvl:i18n": "^1.2.0",
+    "net.thenextlvl:i18n": "^2.0.0",
     "net.thenextlvl:nbt": "^4.3.6",
     "net.thenextlvl:static-binder": "^0.1.3",
     "org.bstats:bstats-bukkit": "^3.2.1",
