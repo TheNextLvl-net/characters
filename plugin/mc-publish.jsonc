@@ -3,7 +3,7 @@
   "modrinth": {
     "project": "oeBa7ep1",
     "loaders": ["paper", "folia"],
-    "gameVersions": ["1.21.11", "26.1", "26.1.1", "26.1.2", "26.2", "26.3"],
+    "gameVersions": ["1.21.11", "26.1", "26.1.1", "26.1.2", "26.2", "26.3", "26.4", "26.4.1"],
     "body": "../README.md",
     "dependencies": [
       { "project": "miniplaceholders", "type": "optional" },
@@ -13,7 +13,7 @@
   "hangar": {
     "project": "Characters",
     "page": "../README.md",
-    "platforms": { "paper": ["1.21.11", "26.1", "26.1.1", "26.1.2", "26.2", "26.3"] },
+    "platforms": { "paper": ["1.21.11", "26.1", "26.1.1", "26.1.2", "26.2", "26.3", "26.4", "26.4.1"] },
     "dependencies": [
       { "name": "MiniPlaceholders", "required": false },
       { "name": "PlaceholderAPI", "required": false }
