@@ -19,4 +19,5 @@ module net.thenextlvl.characters {
 
     requires static org.jetbrains.annotations;
     requires static org.jspecify;
+    requires static paper.api;
 }
