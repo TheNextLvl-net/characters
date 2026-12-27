@@ -29,6 +29,8 @@ public final class CharacterCommand extends BrigadierCommand {
                 .then(CharacterAttributeCommand.create(plugin))
                 .then(CharacterCreateCommand.create(plugin))
                 .then(CharacterDeleteCommand.create(plugin))
+                .then(CharacterEnableCommand.disable(plugin))
+                .then(CharacterEnableCommand.enable(plugin))
                 .then(CharacterEquipmentCommand.create(plugin))
                 .then(CharacterGoalCommand.create(plugin))
                 .then(CharacterListCommand.create(plugin))
@@ -36,6 +38,7 @@ public final class CharacterCommand extends BrigadierCommand {
                 .then(CharacterSkinCommand.create(plugin))
                 .then(CharacterTagCommand.create(plugin))
                 .then(CharacterTeleportCommand.create(plugin))
+                .then(CharacterViewDistanceCommand.create(plugin))
                 .then(CharacterViewPermissionCommand.create(plugin))
                 .build();
     }
