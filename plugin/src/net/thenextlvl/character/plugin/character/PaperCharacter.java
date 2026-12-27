@@ -121,6 +121,8 @@ public class PaperCharacter implements Character, TagSerializable<CompoundTag> {
     // the name tag of every viewer, riding the entity of that viewer
     protected final Map<UUID, TextDisplay> tags = new ConcurrentHashMap<>();
     protected final PaperTagOptions tagOptions = new PaperTagOptions();
+    protected final Set<UUID> outOfRange = ConcurrentHashMap.newKeySet();
+    protected volatile @Nullable ScheduledTask rangeTask = null;
 
     protected final CharacterPlugin plugin;
     protected final EntityType type;
@@ -129,12 +131,14 @@ public class PaperCharacter implements Character, TagSerializable<CompoundTag> {
     protected volatile @Nullable String displayName = "<character>";
     protected volatile @Nullable NamedTextColor teamColor = null;
     protected volatile @Nullable String viewPermission = null;
+    protected volatile @Nullable Integer viewDistance = null;
 
     protected volatile Location location;
     protected volatile Path dataFile;
     protected volatile Path backupFile;
 
     protected volatile boolean displayNameVisible = true;
+    protected volatile boolean enabled = true;
     protected volatile boolean lookAtInteraction = false;
     protected volatile boolean persistent = true;
     protected volatile boolean visibleByDefault = true;
@@ -797,6 +801,77 @@ public class PaperCharacter implements Character, TagSerializable<CompoundTag> {
         return true;
     }
 
+    @Override
+    public Optional<Integer> getViewDistance() {
+        return Optional.ofNullable(viewDistance);
+    }
+
+    @Override
+    public boolean setViewDistance(@Nullable final Integer distance) {
+        Preconditions.checkArgument(distance == null || distance > 0, "View distance must be positive");
+        if (Objects.equals(distance, viewDistance)) return false;
+        this.viewDistance = distance;
+        if (distance != null) startRangeTask();
+        plugin.getServer().getOnlinePlayers().forEach(this::updateVisibility);
+        return true;
+    }
+
+    private synchronized void startRangeTask() {
+        final var running = this.rangeTask;
+        if (running != null && !running.isCancelled()) return;
+        this.rangeTask = plugin.getServer().getGlobalRegionScheduler().runAtFixedRate(plugin, this::updateRanges, 10, 10);
+    }
+
+    private synchronized void updateRanges(final ScheduledTask task) {
+        if (viewDistance == null || !plugin.characterProvider().hasCharacter(this)) {
+            task.cancel();
+            outOfRange.clear();
+            return;
+        }
+        outOfRange.removeIf(player -> plugin.getServer().getPlayer(player) == null);
+        plugin.getServer().getOnlinePlayers().forEach(player -> plugin.supply(player, () -> updateRange(player)));
+    }
+
+    /**
+     * Spawns or removes the entity of a player who came into or left the view distance.
+     * <p>
+     * Nothing happens as long as the player stays on one side, so an entity that died is not spawned too early.
+     * <p>
+     * Must be called on the region of the player.
+     */
+    private void updateRange(final Player player) {
+        if (!enabled || !canSee(player)) return;
+        if (!isInRange(player)) {
+            if (outOfRange.add(player.getUniqueId())) removeEntity(player.getUniqueId());
+        } else if (outOfRange.remove(player.getUniqueId())) updateVisibility(player);
+    }
+
+    /**
+     * Checks if the player is within the view distance of their entity,
+     * or of the character's location if they have none.
+     */
+    private boolean isInRange(final Player player) {
+        final var distance = this.viewDistance;
+        if (distance == null) return true;
+        final var center = getEntity(player).filter(Entity::isValid).map(Entity::getLocation).orElseGet(this::getLocation);
+        return player.getWorld().equals(center.getWorld())
+                && player.getLocation().distanceSquared(center) <= (double) distance * distance;
+    }
+
+    @Override
+    public boolean isEnabled() {
+        return enabled;
+    }
+
+    @Override
+    public boolean setEnabled(final boolean enabled) {
+        if (enabled == this.enabled) return false;
+        this.enabled = enabled;
+        if (enabled) spawn();
+        else despawn();
+        return true;
+    }
+
     public void loadCharacter(final Player player) {
         updateVisibility(player);
     }
@@ -826,7 +901,11 @@ public class PaperCharacter implements Character, TagSerializable<CompoundTag> {
         final var uuid = player.getUniqueId();
         final var location = getLocation();
         if (!player.isConnected() || !location.isChunkLoaded()) return CompletableFuture.completedFuture(false);
-        if (!canSee(player)) return removeEntity(uuid).thenApply(ignored -> false);
+        if (!enabled || !canSee(player)) return removeEntity(uuid).thenApply(ignored -> false);
+        if (!isInRange(player)) {
+            outOfRange.add(uuid);
+            return removeEntity(uuid).thenApply(ignored -> false);
+        }
 
         final var existing = entities.get(uuid);
         if (existing != null && existing.isValid()) return CompletableFuture.completedFuture(false);
@@ -886,7 +965,8 @@ public class PaperCharacter implements Character, TagSerializable<CompoundTag> {
 
     public CompletableFuture<Boolean> updateVisibility(final Player player) {
         return compose(player, () -> {
-            if (!canSee(player) || player.isChunkSent(Chunk.getChunkKey(location))) return spawnEntity(player);
+            if (!enabled || !canSee(player) || !isInRange(player) || player.isChunkSent(Chunk.getChunkKey(location)))
+                return spawnEntity(player);
             return CompletableFuture.completedFuture(false);
         });
     }
@@ -928,10 +1008,7 @@ public class PaperCharacter implements Character, TagSerializable<CompoundTag> {
         entity.setPersistent(false);
 
         if (entity instanceof final Mannequin mannequin) {
-            final var profile = ResolvableProfile.resolvableProfile();
-            final var name = profileName(this.name);
-            if (!name.isEmpty()) profile.name(name);
-            mannequin.setProfile(profile.build());
+            mannequin.setProfile(defaultProfile(name));
             mannequin.setImmovable(true);
         }
 
@@ -974,6 +1051,13 @@ public class PaperCharacter implements Character, TagSerializable<CompoundTag> {
         if (entity.getPose().equals(Pose.DYING)) {
             entity.setPose(Pose.STANDING, true);
         }
+    }
+
+    public static ResolvableProfile defaultProfile(final String name) {
+        final var profile = ResolvableProfile.resolvableProfile();
+        final var profileName = profileName(name);
+        if (!profileName.isEmpty()) profile.name(profileName);
+        return profile.build();
     }
 
     public static String profileName(final String name) {
@@ -1105,7 +1189,10 @@ public class PaperCharacter implements Character, TagSerializable<CompoundTag> {
             final var tag = accessor.serialize(value, plugin.nbt());
             properties.put(accessor.key().asString(), tag);
             if (getViewerValue(property).isPresent()) return true;
-            entities.values().forEach(entity -> plugin.supply(entity, () -> accessor.apply(entity, tag, plugin.nbt())));
+            entities.values().forEach(entity -> plugin.supply(entity, () -> {
+                accessor.apply(entity, tag, plugin.nbt());
+                if (property.equals(EntityProperties.LIVING_ENTITY_COLLIDABLE)) updateTeamOptions(entity);
+            }));
             return true;
         }).orElse(false);
     }
@@ -1176,7 +1263,9 @@ public class PaperCharacter implements Character, TagSerializable<CompoundTag> {
                 .build());
         getTeamColor().ifPresent(teamColor -> tag.put("teamColor", plugin.nbt().serialize(teamColor)));
         getViewPermission().ifPresent(viewPermission -> tag.put("viewPermission", viewPermission));
+        getViewDistance().ifPresent(viewDistance -> tag.put("viewDistance", viewDistance));
         tag.put("displayNameVisible", isDisplayNameVisible());
+        if (!enabled) tag.put("enabled", false);
         if (lookAtInteraction) tag.put("lookAtInteraction", true);
         tag.put("tagOptions", tagOptions.serialize());
         tag.put("type", plugin.nbt().serialize(getType()));
@@ -1222,6 +1311,11 @@ public class PaperCharacter implements Character, TagSerializable<CompoundTag> {
         tag.optional("lookAtInteraction").map(Tag::getAsBoolean).ifPresent(this::setLookAtInteraction);
         tag.optional("tagOptions").map(Tag::getAsCompound).ifPresent(tagOptions::deserialize);
         tag.optional("teamColor").map(t -> plugin.nbt().deserialize(t, NamedTextColor.class)).ifPresent(this::setTeamColor);
+        tag.optional("enabled").map(Tag::getAsBoolean).ifPresent(enabled -> this.enabled = enabled);
+        tag.optional("viewDistance").map(Tag::getAsInt).filter(distance -> distance > 0).ifPresent(distance -> {
+            this.viewDistance = distance;
+            startRangeTask();
+        });
         tag.optional("viewPermission").map(Tag::getAsString).ifPresent(permission -> this.viewPermission = permission);
         tag.optional("visibleByDefault").map(Tag::getAsBoolean).ifPresent(visible -> this.visibleByDefault = visible);
         // the world is implied by the data folder, legacy files stored the location with its world

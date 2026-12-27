@@ -73,6 +73,7 @@ import net.thenextlvl.character.plugin.serialization.TransformationAdapter;
 import net.thenextlvl.character.plugin.serialization.UnparsedTitleAdapter;
 import net.thenextlvl.character.plugin.serialization.Vector3fAdapter;
 import net.thenextlvl.character.plugin.serialization.WorldAdapter;
+import net.thenextlvl.character.plugin.service.ServiceHook;
 import net.thenextlvl.character.plugin.version.PluginVersionChecker;
 import net.thenextlvl.character.property.AttributesSnapshot;
 import net.thenextlvl.character.property.EquipmentSnapshot;
@@ -293,6 +294,8 @@ public final class CharacterPlugin extends JavaPlugin {
             miniFormatter = new MiniPlaceholdersFormatter();
             getComponentLogger().info("MiniPlaceholders detected, using for placeholders");
         }
+        final var serviceIO = getServer().getPluginManager().getPlugin("ServiceIO");
+        if (serviceIO != null && serviceIO.isEnabled()) ServiceHook.register(this, serviceIO);
     }
 
     public @Nullable MiniPlaceholdersFormatter miniFormatter() {

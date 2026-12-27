@@ -602,6 +602,29 @@ public interface Character {
     boolean canSee(Player player);
 
     /**
+     * Returns up to which distance players see this character.
+     *
+     * @return view distance in blocks, or empty if players see it as soon as its chunk is sent to them
+     * @since 0.10.0
+     */
+    @Contract(pure = true)
+    Optional<Integer> getViewDistance();
+
+    /**
+     * Sets up to which distance players see this character.
+     * <p>
+     * Players never see a character whose chunk is not sent to them.
+     *
+     * @param distance view distance in blocks,
+     *                 or {@code null} if players see it as soon as its chunk is sent to them
+     * @return {@code true} if the view distance was changed, {@code false} otherwise
+     * @throws IllegalArgumentException if the distance is not positive
+     * @since 0.10.0
+     */
+    @Contract(mutates = "this")
+    boolean setViewDistance(@Nullable Integer distance) throws IllegalArgumentException;
+
+    /**
      * Checks if this character is spawned for the given player.
      *
      * @param player the player to check for
@@ -675,6 +698,28 @@ public interface Character {
      */
     @Contract(pure = true)
     Path getBackupFile();
+
+    /**
+     * Checks if this character is enabled.
+     *
+     * @return {@code true} if this character is enabled, {@code false} otherwise
+     * @since 0.10.0
+     */
+    @Contract(pure = true)
+    boolean isEnabled();
+
+    /**
+     * Sets whether this character is enabled.
+     * <p>
+     * A character that is not enabled is despawned and does not spawn for anyone until it is enabled again,
+     * unlike one that is {@link #despawn() despawned}, which spawns again once its chunk is sent to a player.
+     *
+     * @param enabled {@code true} if this character should be enabled, {@code false} otherwise
+     * @return {@code true} if the state was changed, {@code false} otherwise
+     * @since 0.10.0
+     */
+    @Contract(mutates = "this")
+    boolean setEnabled(boolean enabled);
 
     /**
      * Checks if this character is spawned for any player.

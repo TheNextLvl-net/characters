@@ -70,14 +70,7 @@ public final class CharacterSkinCommand extends BrigadierCommand {
         final var sender = context.getSource().getSender();
         final var character = context.getArgument("character", Character.class);
 
-        final ResolvableProfile newProfile;
-        if (profile != null) newProfile = profile;
-        else {
-            final var name = PaperCharacter.profileName(character.getName());
-            final var builder = ResolvableProfile.resolvableProfile();
-            if (!name.isEmpty()) builder.name(name);
-            newProfile = builder.build();
-        }
+        final var newProfile = profile != null ? profile : PaperCharacter.defaultProfile(character.getName());
         final var changed = character.setProperty(EntityProperties.MANNEQUIN_PROFILE, newProfile);
         final var success = character.setViewerValue(EntityProperties.MANNEQUIN_PROFILE, null) || changed;
         final var message = success ? "character.skin" : "nothing.changed";

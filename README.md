@@ -24,6 +24,7 @@ This plugin makes it simple!
 - **Advanced Movement** – **patrolling, following**, or **roaming behaviors**
 - **Per-viewer appearance** – One character can have different appearances for each viewer
 - **Per-viewer behavior** – One character can perform multiple actions at once for each viewer
+- **ServiceIO Support** – Plugins that use [ServiceIO](https://github.com/TheNextLvl-net/service-io) can manage characters
 
 [Download now](https://modrinth.com/project/oeBa7ep1)  
 [Check out the Wiki](https://thenextlvl.net/docs/characters)  
