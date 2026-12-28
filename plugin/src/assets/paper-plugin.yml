@@ -14,6 +14,9 @@ dependencies:
     PlaceholderAPI:
       load: BEFORE
       required: false
+    ServiceIO:
+      load: BEFORE
+      required: false
 permissions:
   characters.admin:
     description: Allows access to all characters commands
@@ -32,6 +35,8 @@ permissions:
       - characters.command.attribute
       - characters.command.create
       - characters.command.delete
+      - characters.command.disable
+      - characters.command.enable
       - characters.command.equipment
       - characters.command.goal
       - characters.command.list
@@ -39,6 +44,7 @@ permissions:
       - characters.command.skin
       - characters.command.tag
       - characters.command.teleport
+      - characters.command.view-distance
       - characters.command.view-permission
   characters.command: {}
   characters.command.action:
@@ -67,6 +73,10 @@ permissions:
     children: [characters.command]
   characters.command.delete:
     children: [characters.command]
+  characters.command.disable:
+    children: [characters.command]
+  characters.command.enable:
+    children: [characters.command]
   characters.command.equipment:
     children: [characters.command]
   characters.command.goal:
@@ -80,6 +90,8 @@ permissions:
   characters.command.tag:
     children: [characters.command]
   characters.command.teleport:
+    children: [characters.command]
+  characters.command.view-distance:
     children: [characters.command]
   characters.command.view-permission:
     children: [characters.command]

@@ -7,7 +7,9 @@
   "dev": {
     "io.github.miniplaceholders:miniplaceholders-api": "^3.2.0",
     "io.papermc.paper:paper-api": "^26.3",
-    "me.clip:placeholderapi": "^2.12.3"
+    "me.clip:placeholderapi": "^2.12.3",
+    "net.thenextlvl.services:effect-paper": "3.0.0-rc.0",
+    "net.thenextlvl:service-io": "3.0.0-rc.0"
   },
   "test": {
     "io.papermc.paper:paper-api": "^26.3"
